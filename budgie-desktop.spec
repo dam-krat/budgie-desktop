@@ -9,13 +9,13 @@
 Name:           budgie-desktop
 Version:        10.6.4
 Release:        1%{?dist}
-Summary:     A feature-rich, modern desktop designed to keep out the way of the user
+Summary:        A feature-rich, modern desktop designed to keep out the way of the user
 
 License:        GPLv2 and LGPLv2
-URL:               https://github.com/BuddiesOfBudgie/budgie-desktop
-Source0:       %{url}/releases/download/v%{version}/%{name}-v%{version}.tar.xz
-Source1:       %{url}/releases/download/v%{version}/%{name}-v%{version}.tar.xz.asc
-Source2:       https://joshuastrobl.com/pubkey.gpg
+URL:            https://github.com/BuddiesOfBudgie/budgie-desktop
+Source0:        %{url}/releases/download/v%{version}/%{name}-v%{version}.tar.xz
+Source1:        %{url}/releases/download/v%{version}/%{name}-v%{version}.tar.xz.asc
+Source2:        https://joshuastrobl.com/pubkey.gpg
 
 BuildRequires:  pkgconfig(accountsservice) >= 0.6.55
 BuildRequires:  pkgconfig(alsa) >= 1.2.6
@@ -64,26 +64,24 @@ Suggests:       materia-gtk-theme
 Suggests:       papirus-icon-theme
 Suggests:       slick-greeter
 
-Requires: glib2%{?_isa} >= %{glib2_version}
-Requires: gtk3%{?_isa} >= %{gtk3_version}
+Requires:       glib2%{?_isa} >= %{glib2_version}
+Requires:       gtk3%{?_isa} >= %{gtk3_version}
 
 %description
 A feature-rich, modern desktop designed to keep out the way of the user.
 
 %package devel
-License:        GPLv2 and LGPLv2
-Summary: Development package for budgie-desktop
-Requires: %{name}%{?_isa} = %{version}-%{release}
+Summary:        Development package for budgie-desktop
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Header files, libraries, and other files for developing Budgie Desktop.
 
 %package docs
-License:        GPLv2 and LGPLv2
-Summary: Documentation for budgie-desktop
-BuildArch: noarch
-Requires: gtk-doc
-Requires: %{name} = %{version}-%{release}
+Summary:        Documentation for budgie-desktop
+BuildArch:      noarch
+Requires:       gtk-doc
+Requires:       %{name} = %{version}-%{release}
 
 %description docs
 Documentation for budgie-desktop
