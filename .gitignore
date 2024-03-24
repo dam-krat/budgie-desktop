@@ -16,3 +16,8 @@
 /0002-fix-workspace-applet.patch
 /budgie-desktop-v10.9.1.tar.xz
 /budgie-desktop-v10.9.1.tar.xz.asc
+/0001-fix-set-budgie-run-dialog-to-skip-pager-and-taskbar-.patch
+/0002-fix-workspace-applet-window-icon-click-not-performin.patch
+/0003-Work-around-even-more-SNI-noncompliance-540.patch
+/0004-vapi-Update-libxfce4windowing-to-4.19.3-547.patch
+/0005-Add-am_cflags-to-ignore-poorly-generated-C-code-from.patch
