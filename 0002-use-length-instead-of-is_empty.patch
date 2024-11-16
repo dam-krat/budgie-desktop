@@ -1,0 +1,33 @@
+diff -ru budgie-desktop-10.9.2.org/src/abomination/abomination.vala budgie-desktop-10.9.2/src/abomination/abomination.vala
+--- budgie-desktop-10.9.2.org/src/abomination/abomination.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/abomination/abomination.vala	2024-09-11 16:53:17.771104354 +0200
+@@ -209,7 +209,7 @@
+ 			if (group != null) {
+ 				group.remove_window(window);
+ 
+-				if (group.get_windows().is_empty()) { // remove empty group
++				if (group.get_windows().length() == 0) { // remove empty group
+ 					this.running_app_groups.remove(group.get_name());
+ 					debug("Removed group: %s", group.get_name());
+ 				}
+@@ -257,7 +257,7 @@
+ 				new_group_windows.foreach((window) => {
+ 					group.remove_window(window);
+ 
+-					if (group.get_windows().is_empty()) { // remove empty group
++					if (group.get_windows().length() == 0) { // remove empty group
+ 						this.running_app_groups.remove(old_group_name);
+ 						debug("Removed group: %s", old_group_name);
+ 					}
+diff -ru budgie-desktop-10.9.2.org/src/abomination/AppGroup.vala budgie-desktop-10.9.2/src/abomination/AppGroup.vala
+--- budgie-desktop-10.9.2.org/src/abomination/AppGroup.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/abomination/AppGroup.vala	2024-09-11 16:52:59.997094234 +0200
+@@ -79,7 +79,7 @@
+ 		}
+ 
+ 		public Gdk.Pixbuf? get_icon() {
+-			if (this.get_windows().is_empty() || this.get_windows().nth_data(0).get_class_group() == null) {
++			if (this.get_windows().length() == 0 || this.get_windows().nth_data(0).get_class_group() == null) {
+ 				return null;
+ 			}
+ 			return this.get_windows().nth_data(0).get_class_group().get_icon();
