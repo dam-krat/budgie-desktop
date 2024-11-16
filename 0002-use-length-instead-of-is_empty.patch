@@ -33,7 +33,7 @@ diff -ru budgie-desktop-10.9.2.org/src/abomination/AppGroup.vala budgie-desktop-
  			return this.get_windows().nth_data(0).get_class_group().get_icon();
 diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.vala budgie-desktop-10.9.2/src/raven/widgets/sound-input/sound_input.vala
 --- budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/raven/widgets/sound-input/sound_input.vala	2024-09-11 18:27:40.606627783 +0200
++++ budgie-desktop-10.9.2/src/raven/widgets/sound-input/sound_input.vala	2024-09-12 09:39:10.362989118 +0200
 @@ -152,7 +152,7 @@
  	 * has_devices will check if we have devices associated with this type
  	 */
@@ -45,7 +45,7 @@ diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.val
  	/**
 diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-output/sound_output.vala budgie-desktop-10.9.2/src/raven/widgets/sound-output/sound_output.vala
 --- budgie-desktop-10.9.2.org/src/raven/widgets/sound-output/sound_output.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/raven/widgets/sound-output/sound_output.vala	2024-09-11 18:27:55.656644420 +0200
++++ budgie-desktop-10.9.2/src/raven/widgets/sound-output/sound_output.vala	2024-09-12 09:39:27.716051950 +0200
 @@ -214,7 +214,7 @@
  	 * has_devices will check if we have devices associated with this type
  	 */
@@ -55,3 +55,12 @@ diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-output/sound_output.v
  	}
  
  	/**
+@@ -473,7 +473,7 @@
+ 
+ 			apps.steal(id); // Remove the apps
+ 
+-			if (apps_listbox.get_children().is_empty()) {
++			if (apps_listbox.get_children().length() == 0) {
+ 				apps_listbox.hide();
+ 				apps_area.show();
+ 			}
