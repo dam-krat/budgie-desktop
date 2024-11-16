@@ -1,0 +1,12 @@
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/clock/ClockApplet.vala budgie-desktop-10.9.2/src/panel/applets/clock/ClockApplet.vala
+--- budgie-desktop-10.9.2.org/src/panel/applets/clock/ClockApplet.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/clock/ClockApplet.vala	2024-09-12 13:48:34.826059354 +0200
+@@ -215,7 +215,7 @@
+ 					if (this.clock_use_custom_timezone) {
+ 						string custom_tz = settings.get_string("custom-timezone");
+ 						try {
+-							this.clock_timezone = new TimeZone.identifier(custom_tz);
++							this.clock_timezone = new TimeZone(custom_tz);
+ 						} catch (Error e) {
+ 							warning("Clock applet: Failed to set time zone from identifier %s. Using UTC instead.", custom_tz);
+ 							this.clock_timezone = new TimeZone.utc();
