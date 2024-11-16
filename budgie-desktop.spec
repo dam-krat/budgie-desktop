@@ -20,6 +20,7 @@ Source2:        https://joshuastrobl.com/pubkey.gpg
 Patch0:         0001-lower-deps-versions.patch
 Patch1:         0002-use-length-instead-of-is_empty.patch
 Patch2:         0003-timezone_identifier-not-available.patch
+Patch3:         0004-another-one-foreach.patch
 
 BuildRequires:  pkgconfig(accountsservice) >= 0.6.55
 BuildRequires:  pkgconfig(alsa) >= 1.2.6

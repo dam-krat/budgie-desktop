@@ -1,0 +1,17 @@
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/status/BluetoothClient.vala budgie-desktop-10.9.2/src/panel/applets/status/BluetoothClient.vala
+--- budgie-desktop-10.9.2.org/src/panel/applets/status/BluetoothClient.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/status/BluetoothClient.vala	2024-09-12 17:33:59.139995541 +0200
+@@ -218,9 +218,10 @@
+ 			}
+ 
+ 			// Add each UPower device
+-			foreach (var device in devices) {
+-				upower_device_added_cb(device);
+-			}
++			devices.foreach((device) => {
++				this.upower_device_added_cb(device);
++			});
++
+ 		} catch (Error e) {
+ 			warning("Error getting UPower devices: %s", e.message);
+ 		}
