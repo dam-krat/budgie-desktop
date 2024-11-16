@@ -88,6 +88,24 @@ diff -ru budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconTasklistA
  				button.set_class_group(null);
  			} else if (!button.pinned) { // update button ID to use the one of the first app in group
  				Budgie.Abomination.RunningApp? first_app = abomination.get_first_app_of_group(button.get_class_group().get_name());
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala budgie-desktop-10.9.2/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala
+--- budgie-desktop-10.9.2.org/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala	2024-09-12 14:22:18.575363744 +0200
+@@ -244,12 +244,12 @@
+ 	 */
+ 	private void check_expand() {
+ 		if (mounts_listbox.get_visible()) {
+-			var has_children = !mounts_listbox.get_children().is_empty();
++			var has_children = mounts_listbox.get_children().length() != 0;
+ 			mounts_listbox.set_visible(has_children);
+ 		}
+ 
+ 		if (networks_listbox.get_visible()) {
+-			var has_children = !networks_listbox.get_children().is_empty();
++			var has_children = networks_listbox.get_children().length() != 0;
+ 			networks_listbox.set_visible(has_children);
+ 		}
+ 
 diff -ru budgie-desktop-10.9.2.org/src/panel/manager.vala budgie-desktop-10.9.2/src/panel/manager.vala
 --- budgie-desktop-10.9.2.org/src/panel/manager.vala	2024-06-22 02:44:43.000000000 +0200
 +++ budgie-desktop-10.9.2/src/panel/manager.vala	2024-09-12 12:34:54.681697172 +0200
