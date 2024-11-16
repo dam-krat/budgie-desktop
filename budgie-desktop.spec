@@ -1,10 +1,10 @@
 %global glib2_version 2.64
-%global gnome_desktop_version 42.8
-%global gnome_settings_daemon_version 42.2
-%global gsettings_desktop_schemas_version 42.0
+%global gnome_desktop_version 40.0
+%global gnome_settings_daemon_version 40.0
+%global gsettings_desktop_schemas_version 40.0
 %global gtk3_version 3.24
 %global polkit_version 0.105
-%global vala_version 0.52.5
+%global vala_version 0.48
 
 Name:           budgie-desktop
 Version:        10.9.2
@@ -20,8 +20,8 @@ Source2:        https://joshuastrobl.com/pubkey.gpg
 BuildRequires:  pkgconfig(accountsservice) >= 0.6.55
 BuildRequires:  pkgconfig(alsa) >= 1.2.6
 BuildRequires:  pkgconfig(gee-0.8) >= 0.20.0
-BuildRequires:  pkgconfig(gnome-desktop-3.0) >= %{gnome_desktop_version}
-BuildRequires:  pkgconfig(gnome-settings-daemon) >= %{gnome_settings_daemon_version}
+BuildRequires:  gnome-desktop3-devel >= %{gnome_desktop_version}
+BuildRequires:  gnome-settings-daemon-devel >= %{gnome_settings_daemon_version}
 BuildRequires:  pkgconfig(gstreamer-1.0) >= 1.20.0
 BuildRequires:  pkgconfig(ibus-1.0) >= 1.5.10
 BuildRequires:  pkgconfig(libcanberra) >= 0.30
@@ -33,21 +33,24 @@ BuildRequires:  pkgconfig(libxfce4windowing-0)
 BuildRequires:  pkgconfig(polkit-agent-1) >= %{polkit_version}
 BuildRequires:  pkgconfig(upower-glib) >= 0.99.13
 BuildRequires:  pkgconfig(uuid)
-BuildRequires:  pkgconfig(vapigen) >= %{vala_version}
 BuildRequires:  budgie-desktop-view
 BuildRequires:  budgie-screensaver
+BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc
 BuildRequires:  gettext
 BuildRequires:  git
 BuildRequires:  gnupg2
 BuildRequires:  gsettings-desktop-schemas >= %{gsettings_desktop_schemas_version}
+BuildRequires:  gnome-screensaver
 BuildRequires:  gtk-doc >= 1.33.0
 BuildRequires:  intltool
+BuildRequires:  magpie
 BuildRequires:  magpie-devel
 BuildRequires:  meson
 BuildRequires:  sassc
-BuildRequires:  zenity >= 3.91.0
+BuildRequires:  vala
+BuildRequires:  zenity >= 3.32.0
 Requires:       budgie-control-center
 Requires:       budgie-desktop-view
 Requires:       budgie-screensaver
