@@ -44,7 +44,6 @@ BuildRequires:  gettext
 BuildRequires:  git
 BuildRequires:  gnupg2
 BuildRequires:  gsettings-desktop-schemas >= %{gsettings_desktop_schemas_version}
-BuildRequires:  gnome-screensaver
 BuildRequires:  gtk-doc >= 1.33.0
 BuildRequires:  intltool
 BuildRequires:  magpie
@@ -104,7 +103,7 @@ Documentation for budgie-desktop
 %autosetup -p1
 
 %build
-%meson -Dwith-hibernate=false
+%meson -Dwith-hibernate=true
 %meson_build
 
 %install
