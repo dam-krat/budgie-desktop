@@ -1,0 +1,12 @@
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_info.c budgie-desktop-10.9.2/src/panel/applets/trash/trash_info.c
+--- budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_info.c	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/trash/trash_info.c	2024-09-13 12:41:04.203215233 +0200
+@@ -41,7 +41,7 @@
+ 	GDateTime* deleted_time;
+ };
+ 
+-G_DEFINE_FINAL_TYPE(TrashInfo, trash_info, G_TYPE_OBJECT)
++G_DEFINE_TYPE(TrashInfo, trash_info, G_TYPE_OBJECT)
+ 
+ static void trash_info_finalize(GObject* obj) {
+ 	TrashInfo* self;
