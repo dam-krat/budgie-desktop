@@ -31,6 +31,42 @@ diff -ru budgie-desktop-10.9.2.org/src/abomination/AppGroup.vala budgie-desktop-
  				return null;
  			}
  			return this.get_windows().nth_data(0).get_class_group().get_icon();
+diff -ru budgie-desktop-10.9.2.org/src/daemon/screenshot.vala budgie-desktop-10.9.2/src/daemon/screenshot.vala
+--- budgie-desktop-10.9.2.org/src/daemon/screenshot.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/daemon/screenshot.vala	2024-09-12 11:49:05.489750956 +0200
+@@ -1116,7 +1116,7 @@
+ 			int n_dirs = UserDirectory.N_DIRECTORIES;
+ 			counted_dirs = 0;
+ 			for(int i = 0; i<n_dirs; i++) {
+-				string path = Environment.get_user_special_dir(i);
++				string path = Environment.get_user_special_dir((UserDirectory)i);
+ 				File file = File.new_for_path(path);
+ 				string mention = get_dir_basename(path);
+ 				string iconname = userdir_iconnames[i];
+diff -ru budgie-desktop-10.9.2.org/src/daemon/tabswitcher.vala budgie-desktop-10.9.2/src/daemon/tabswitcher.vala
+--- budgie-desktop-10.9.2.org/src/daemon/tabswitcher.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/daemon/tabswitcher.vala	2024-09-12 11:47:09.424600611 +0200
+@@ -284,7 +284,7 @@
+ 		private void on_hide() {
+ 			var selection = window_box.get_selected_children();
+ 			Gtk.FlowBoxChild? current = null;
+-			if (selection != null && !selection.is_empty()) {
++			if (selection != null && selection.length() != 0) {
+ 				current = selection.nth_data(0) as Gtk.FlowBoxChild;
+ 			}
+ 
+diff -ru budgie-desktop-10.9.2.org/src/raven/main_view.vala budgie-desktop-10.9.2/src/raven/main_view.vala
+--- budgie-desktop-10.9.2.org/src/raven/main_view.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/raven/main_view.vala	2024-09-12 11:44:09.040366940 +0200
+@@ -92,7 +92,7 @@
+ 
+ 		public void remove_widget_instance(Gtk.Bin? widget_instance) {
+ 			box.remove(widget_instance);
+-			if (box.get_children().is_empty()) {
++			if (box.get_children().length() == 0) {
+ 				box.add(widget_placeholder);
+ 			}
+ 			requested_draw();
 diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.vala budgie-desktop-10.9.2/src/raven/widgets/sound-input/sound_input.vala
 --- budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.vala	2024-06-22 02:44:43.000000000 +0200
 +++ budgie-desktop-10.9.2/src/raven/widgets/sound-input/sound_input.vala	2024-09-12 09:39:10.362989118 +0200
