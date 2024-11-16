@@ -1,6 +1,6 @@
 diff -ru budgie-desktop-10.9.2.org/src/abomination/abomination.vala budgie-desktop-10.9.2/src/abomination/abomination.vala
 --- budgie-desktop-10.9.2.org/src/abomination/abomination.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/abomination/abomination.vala	2024-09-11 16:53:17.771104354 +0200
++++ budgie-desktop-10.9.2/src/abomination/abomination.vala	2024-09-13 13:09:17.352914127 +0200
 @@ -209,7 +209,7 @@
  			if (group != null) {
  				group.remove_window(window);
@@ -21,7 +21,7 @@ diff -ru budgie-desktop-10.9.2.org/src/abomination/abomination.vala budgie-deskt
  					}
 diff -ru budgie-desktop-10.9.2.org/src/abomination/AppGroup.vala budgie-desktop-10.9.2/src/abomination/AppGroup.vala
 --- budgie-desktop-10.9.2.org/src/abomination/AppGroup.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/abomination/AppGroup.vala	2024-09-11 16:52:59.997094234 +0200
++++ budgie-desktop-10.9.2/src/abomination/AppGroup.vala	2024-09-13 13:09:17.352914127 +0200
 @@ -79,7 +79,7 @@
  		}
  
@@ -33,7 +33,7 @@ diff -ru budgie-desktop-10.9.2.org/src/abomination/AppGroup.vala budgie-desktop-
  			return this.get_windows().nth_data(0).get_class_group().get_icon();
 diff -ru budgie-desktop-10.9.2.org/src/daemon/screenshot.vala budgie-desktop-10.9.2/src/daemon/screenshot.vala
 --- budgie-desktop-10.9.2.org/src/daemon/screenshot.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/daemon/screenshot.vala	2024-09-12 11:49:05.489750956 +0200
++++ budgie-desktop-10.9.2/src/daemon/screenshot.vala	2024-09-13 13:09:17.353914128 +0200
 @@ -1116,7 +1116,7 @@
  			int n_dirs = UserDirectory.N_DIRECTORIES;
  			counted_dirs = 0;
@@ -45,7 +45,7 @@ diff -ru budgie-desktop-10.9.2.org/src/daemon/screenshot.vala budgie-desktop-10.
  				string iconname = userdir_iconnames[i];
 diff -ru budgie-desktop-10.9.2.org/src/daemon/tabswitcher.vala budgie-desktop-10.9.2/src/daemon/tabswitcher.vala
 --- budgie-desktop-10.9.2.org/src/daemon/tabswitcher.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/daemon/tabswitcher.vala	2024-09-12 11:47:09.424600611 +0200
++++ budgie-desktop-10.9.2/src/daemon/tabswitcher.vala	2024-09-13 13:09:17.353914128 +0200
 @@ -284,7 +284,7 @@
  		private void on_hide() {
  			var selection = window_box.get_selected_children();
@@ -57,7 +57,7 @@ diff -ru budgie-desktop-10.9.2.org/src/daemon/tabswitcher.vala budgie-desktop-10
  
 diff -ru budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconButton.vala budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconButton.vala
 --- budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconButton.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconButton.vala	2024-09-12 14:09:44.064512174 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconButton.vala	2024-09-13 13:09:17.353914128 +0200
 @@ -749,7 +749,7 @@
  		if (this.first_app == null) { // Not already set
  			List<weak Wnck.Window> class_windows = this.class_group.get_windows();
@@ -78,7 +78,7 @@ diff -ru budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconButton.va
  					string[] actions = this.app_info.list_actions();
 diff -ru budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconTasklistApplet.vala budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconTasklistApplet.vala
 --- budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconTasklistApplet.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconTasklistApplet.vala	2024-09-12 14:10:08.272539496 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconTasklistApplet.vala	2024-09-13 13:09:17.353914128 +0200
 @@ -396,7 +396,7 @@
  		}
  
@@ -90,7 +90,7 @@ diff -ru budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconTasklistA
  				Budgie.Abomination.RunningApp? first_app = abomination.get_first_app_of_group(button.get_class_group().get_name());
 diff -ru budgie-desktop-10.9.2.org/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala budgie-desktop-10.9.2/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala
 --- budgie-desktop-10.9.2.org/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala	2024-09-12 14:22:18.575363744 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/places-indicator/PlacesIndicatorWindow.vala	2024-09-13 13:09:17.353914128 +0200
 @@ -244,12 +244,12 @@
  	 */
  	private void check_expand() {
@@ -106,9 +106,21 @@ diff -ru budgie-desktop-10.9.2.org/src/panel/applets/places-indicator/PlacesIndi
  			networks_listbox.set_visible(has_children);
  		}
  
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/tray/DBusMenu.vala budgie-desktop-10.9.2/src/panel/applets/tray/DBusMenu.vala
+--- budgie-desktop-10.9.2.org/src/panel/applets/tray/DBusMenu.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/tray/DBusMenu.vala	2024-09-13 13:09:49.502919244 +0200
+@@ -143,7 +143,7 @@
+ 		var submenu = all_nodes.get(0).submenu;
+ 
+ 		// avoid showing empty menus, e.g. if an app provides invalid data (like jetbrains toolbox)
+-		if (!submenu.get_children().is_empty()) {
++		if (submenu.get_children().length() != 0) {
+ 			submenu.popup_at_pointer(event);
+ 		}
+ 	}
 diff -ru budgie-desktop-10.9.2.org/src/panel/manager.vala budgie-desktop-10.9.2/src/panel/manager.vala
 --- budgie-desktop-10.9.2.org/src/panel/manager.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/panel/manager.vala	2024-09-12 12:34:54.681697172 +0200
++++ budgie-desktop-10.9.2/src/panel/manager.vala	2024-09-13 13:09:17.353914128 +0200
 @@ -302,7 +302,7 @@
  			Gdk.Rectangle win = Gdk.Rectangle();
  			Gdk.Rectangle pan = Gdk.Rectangle();
@@ -120,7 +132,7 @@ diff -ru budgie-desktop-10.9.2.org/src/panel/manager.vala budgie-desktop-10.9.2/
  
 diff -ru budgie-desktop-10.9.2.org/src/panel/panel.vala budgie-desktop-10.9.2/src/panel/panel.vala
 --- budgie-desktop-10.9.2.org/src/panel/panel.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/panel/panel.vala	2024-09-12 12:34:19.137651992 +0200
++++ budgie-desktop-10.9.2/src/panel/panel.vala	2024-09-13 13:09:17.353914128 +0200
 @@ -722,7 +722,7 @@
  			for (var i = 0; i < regions.length; i++) {
  				Gtk.Box region = regions[i];
@@ -141,7 +153,7 @@ diff -ru budgie-desktop-10.9.2.org/src/panel/panel.vala budgie-desktop-10.9.2/sr
  				}
 diff -ru budgie-desktop-10.9.2.org/src/raven/main_view.vala budgie-desktop-10.9.2/src/raven/main_view.vala
 --- budgie-desktop-10.9.2.org/src/raven/main_view.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/raven/main_view.vala	2024-09-12 11:44:09.040366940 +0200
++++ budgie-desktop-10.9.2/src/raven/main_view.vala	2024-09-13 13:09:17.353914128 +0200
 @@ -92,7 +92,7 @@
  
  		public void remove_widget_instance(Gtk.Bin? widget_instance) {
@@ -153,7 +165,7 @@ diff -ru budgie-desktop-10.9.2.org/src/raven/main_view.vala budgie-desktop-10.9.
  			requested_draw();
 diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.vala budgie-desktop-10.9.2/src/raven/widgets/sound-input/sound_input.vala
 --- budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/raven/widgets/sound-input/sound_input.vala	2024-09-12 09:39:10.362989118 +0200
++++ budgie-desktop-10.9.2/src/raven/widgets/sound-input/sound_input.vala	2024-09-13 13:09:17.354914129 +0200
 @@ -152,7 +152,7 @@
  	 * has_devices will check if we have devices associated with this type
  	 */
@@ -165,7 +177,7 @@ diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.val
  	/**
 diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-output/sound_output.vala budgie-desktop-10.9.2/src/raven/widgets/sound-output/sound_output.vala
 --- budgie-desktop-10.9.2.org/src/raven/widgets/sound-output/sound_output.vala	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/raven/widgets/sound-output/sound_output.vala	2024-09-12 09:39:27.716051950 +0200
++++ budgie-desktop-10.9.2/src/raven/widgets/sound-output/sound_output.vala	2024-09-13 13:09:17.354914129 +0200
 @@ -214,7 +214,7 @@
  	 * has_devices will check if we have devices associated with this type
  	 */
