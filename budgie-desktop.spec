@@ -1,7 +1,7 @@
 %global glib2_version 2.64
 %global gnome_desktop_version 40.0
 %global gnome_settings_daemon_version 40.0
-%global gsettings_desktop_schemas_version 40.0
+%global gsettings_desktop_schemas_version 42.0
 %global gtk3_version 3.24
 %global polkit_version 0.105
 %global vala_version 0.48
@@ -67,8 +67,6 @@ Requires:       gnome-keyring-pam
 Requires:       hicolor-icon-theme
 Requires:       network-manager-applet
 Requires:       xdotool
-Requires:       materia-gtk-theme
-Requires:       papirus-icon-theme
 Requires:       switcheroo-control
 Requires:       zenity
 Suggests:       slick-greeter
