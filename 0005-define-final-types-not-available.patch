@@ -10,3 +10,39 @@ diff -ru budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_info.c budgie-d
  
  static void trash_info_finalize(GObject* obj) {
  	TrashInfo* self;
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_item_row.c budgie-desktop-10.9.2/src/panel/applets/trash/trash_item_row.c
+--- budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_item_row.c	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/trash/trash_item_row.c	2024-09-13 12:55:23.589093631 +0200
+@@ -57,7 +57,7 @@
+ 	TrashButtonBar* confirm_bar;
+ };
+ 
+-G_DEFINE_FINAL_TYPE(TrashItemRow, trash_item_row, GTK_TYPE_LIST_BOX_ROW)
++G_DEFINE_TYPE(TrashItemRow, trash_item_row, GTK_TYPE_LIST_BOX_ROW)
+ 
+ static void delete_clicked_cb(GtkButton* source, gpointer user_data) {
+ 	(void) source;
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_manager.c budgie-desktop-10.9.2/src/panel/applets/trash/trash_manager.c
+--- budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_manager.c	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/trash/trash_manager.c	2024-09-13 12:55:27.054105777 +0200
+@@ -29,7 +29,7 @@
+ 	gint file_count;
+ };
+ 
+-G_DEFINE_FINAL_TYPE(TrashManager, trash_manager, G_TYPE_OBJECT)
++G_DEFINE_TYPE(TrashManager, trash_manager, G_TYPE_OBJECT)
+ 
+ static void trash_manager_finalize(GObject* object) {
+ 	TrashManager* self;
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_settings.c budgie-desktop-10.9.2/src/panel/applets/trash/trash_settings.c
+--- budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_settings.c	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/trash/trash_settings.c	2024-09-13 12:55:30.917119318 +0200
+@@ -34,7 +34,7 @@
+ 	GtkRadioButton* btn_sort_date_descending;
+ };
+ 
+-G_DEFINE_FINAL_TYPE(TrashSettings, trash_settings, GTK_TYPE_GRID)
++G_DEFINE_TYPE(TrashSettings, trash_settings, GTK_TYPE_GRID)
+ 
+ static void trash_settings_finalize(GObject* obj) {
+ 	TrashSettings* self = TRASH_SETTINGS(obj);
