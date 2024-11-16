@@ -35,7 +35,7 @@ BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(libwnck-3.0) >= 3.36.0
 BuildRequires:  pkgconfig(libxfce4windowing-0)
 BuildRequires:  pkgconfig(polkit-agent-1) >= %{polkit_version}
-BuildRequires:  pkgconfig(upower-glib) >= 0.99.13
+BuildRequires:  pkgconfig(upower-glib) >= 0.99.14
 BuildRequires:  pkgconfig(uuid)
 BuildRequires:  budgie-desktop-view
 BuildRequires:  budgie-screensaver

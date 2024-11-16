@@ -10,15 +10,3 @@ diff -ru budgie-desktop-10.9.2.org/meson.build budgie-desktop-10.9.2/meson.build
  dep_gst = dependency('gstreamer-1.0')
  dep_cairo = dependency('cairo')
  
-diff -ru budgie-desktop-10.9.2.org/src/panel/applets/status/meson.build budgie-desktop-10.9.2/src/panel/applets/status/meson.build
---- budgie-desktop-10.9.2.org/src/panel/applets/status/meson.build	2024-06-22 02:44:43.000000000 +0200
-+++ budgie-desktop-10.9.2/src/panel/applets/status/meson.build	2024-09-11 15:46:31.017858880 +0200
-@@ -42,7 +42,7 @@
-     dep_peas,
-     dep_accountsservice,
-     link_libpanelplugin,
--    dependency('upower-glib', version: '>= 0.99.14'),
-+    dependency('upower-glib', version: '>= 0.99.13'),
-     gvc.get_variable('libgvc_dep'),
-     meson.get_compiler('c').find_library('m', required: false),
- ]
