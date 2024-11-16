@@ -39,7 +39,7 @@ diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-input/sound_input.val
  	 */
  	public bool has_devices() {
 -		return (devices.size() != 0) && (!mixer.get_cards().is_empty());
-+		return (devices.size() != 0) && (!mixer.get_cards().length() == 0);
++		return (devices.size() != 0) && (mixer.get_cards().length() != 0);
  	}
  
  	/**
@@ -51,7 +51,7 @@ diff -ru budgie-desktop-10.9.2.org/src/raven/widgets/sound-output/sound_output.v
  	 */
  	public bool has_devices() {
 -		return (devices.size() != 0) && (!mixer.get_cards().is_empty());
-+		return (devices.size() != 0) && (!mixer.get_cards().length() == 0);
++		return (devices.size() != 0) && (mixer.get_cards().length() != 0);
  	}
  
  	/**
