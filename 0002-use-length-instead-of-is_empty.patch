@@ -55,6 +55,39 @@ diff -ru budgie-desktop-10.9.2.org/src/daemon/tabswitcher.vala budgie-desktop-10
  				current = selection.nth_data(0) as Gtk.FlowBoxChild;
  			}
  
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconButton.vala budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconButton.vala
+--- budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconButton.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconButton.vala	2024-09-12 14:09:44.064512174 +0200
+@@ -749,7 +749,7 @@
+ 		if (this.first_app == null) { // Not already set
+ 			List<weak Wnck.Window> class_windows = this.class_group.get_windows();
+ 
+-			if (!class_windows.is_empty()) { // Have windows in class group
++			if (class_windows.length() != 0) { // Have windows in class group
+ 				Wnck.Window first_window = class_windows.nth_data(0);
+ 
+ 				if (first_window != null) {
+@@ -860,7 +860,7 @@
+ 					windows = new List<unowned Wnck.Window>();
+ 				}
+ 
+-				if (windows.is_empty()) {
++				if (windows.length() == 0) {
+ 					this.launch_app(Gtk.get_current_event_time());
+ 				} else if (this.app_info != null) {
+ 					string[] actions = this.app_info.list_actions();
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconTasklistApplet.vala budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconTasklistApplet.vala
+--- budgie-desktop-10.9.2.org/src/panel/applets/icon-tasklist/IconTasklistApplet.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/icon-tasklist/IconTasklistApplet.vala	2024-09-12 14:10:08.272539496 +0200
+@@ -396,7 +396,7 @@
+ 		}
+ 
+ 		if (button.get_class_group() != null) {
+-			if (button.get_class_group().get_windows().is_empty()) { // when we don't have windows in the group anymore, it's safe to remove the group
++			if (button.get_class_group().get_windows().length() == 0) { // when we don't have windows in the group anymore, it's safe to remove the group
+ 				button.set_class_group(null);
+ 			} else if (!button.pinned) { // update button ID to use the one of the first app in group
+ 				Budgie.Abomination.RunningApp? first_app = abomination.get_first_app_of_group(button.get_class_group().get_name());
 diff -ru budgie-desktop-10.9.2.org/src/panel/manager.vala budgie-desktop-10.9.2/src/panel/manager.vala
 --- budgie-desktop-10.9.2.org/src/panel/manager.vala	2024-06-22 02:44:43.000000000 +0200
 +++ budgie-desktop-10.9.2/src/panel/manager.vala	2024-09-12 12:34:54.681697172 +0200
