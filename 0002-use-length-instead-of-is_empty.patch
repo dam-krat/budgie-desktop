@@ -55,6 +55,39 @@ diff -ru budgie-desktop-10.9.2.org/src/daemon/tabswitcher.vala budgie-desktop-10
  				current = selection.nth_data(0) as Gtk.FlowBoxChild;
  			}
  
+diff -ru budgie-desktop-10.9.2.org/src/panel/manager.vala budgie-desktop-10.9.2/src/panel/manager.vala
+--- budgie-desktop-10.9.2.org/src/panel/manager.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/manager.vala	2024-09-12 12:34:54.681697172 +0200
+@@ -302,7 +302,7 @@
+ 			Gdk.Rectangle win = Gdk.Rectangle();
+ 			Gdk.Rectangle pan = Gdk.Rectangle();
+ 
+-			if (window == null && this.window_list.is_empty()) {
++			if (window == null && this.window_list.length() == 0) {
+ 				return false;
+ 			}
+ 
+diff -ru budgie-desktop-10.9.2.org/src/panel/panel.vala budgie-desktop-10.9.2/src/panel/panel.vala
+--- budgie-desktop-10.9.2.org/src/panel/panel.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/panel.vala	2024-09-12 12:34:19.137651992 +0200
+@@ -722,7 +722,7 @@
+ 			for (var i = 0; i < regions.length; i++) {
+ 				Gtk.Box region = regions[i];
+ 
+-				if (!region.get_children().is_empty()) { // If this has a child
++				if (region.get_children().length() != 0) { // If this has a child
+ 					if (!region.get_visible()) { // Not already visible
+ 						region.show(); // Ensure we show the panel specifically. Using show_all results in hidden widgets of children being shown, like Budgie Menu label. Only happens in weird cases like reset.
+ 						region.queue_draw(); // Ensure we queue a draw
+@@ -834,7 +834,7 @@
+ 			}
+ 
+ 			lock (expected_uuids) {
+-				if (expected_uuids.is_empty()) {
++				if (expected_uuids.length() == 0) {
+ 					this.is_fully_loaded = true;
+ 					this.panel_loaded();
+ 				}
 diff -ru budgie-desktop-10.9.2.org/src/raven/main_view.vala budgie-desktop-10.9.2/src/raven/main_view.vala
 --- budgie-desktop-10.9.2.org/src/raven/main_view.vala	2024-06-22 02:44:43.000000000 +0200
 +++ budgie-desktop-10.9.2/src/raven/main_view.vala	2024-09-12 11:44:09.040366940 +0200
