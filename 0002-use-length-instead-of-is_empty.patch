@@ -118,6 +118,30 @@ diff -ru budgie-desktop-10.9.2.org/src/panel/applets/tray/DBusMenu.vala budgie-d
  			submenu.popup_at_pointer(event);
  		}
  	}
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/workspaces/WorkspaceItem.vala budgie-desktop-10.9.2/src/panel/applets/workspaces/WorkspaceItem.vala
+--- budgie-desktop-10.9.2.org/src/panel/applets/workspaces/WorkspaceItem.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/workspaces/WorkspaceItem.vala	2024-09-13 14:12:24.641957398 +0200
+@@ -264,7 +264,7 @@
+ 				}
+ 			});
+ 
+-			if (rest_of_the_icons.get_children().is_empty()) {
++			if (rest_of_the_icons.get_children().length() == 0) {
+ 				popover.hide();
+ 			}
+ 
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/workspaces/WorkspacesApplet.vala budgie-desktop-10.9.2/src/panel/applets/workspaces/WorkspacesApplet.vala
+--- budgie-desktop-10.9.2.org/src/panel/applets/workspaces/WorkspacesApplet.vala	2024-06-22 02:44:43.000000000 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/workspaces/WorkspacesApplet.vala	2024-09-13 14:12:51.520920596 +0200
+@@ -535,7 +535,7 @@
+ 				});
+ 				int index = (int)item.get_workspace().get_number();
+ 				unowned List<int>? dyn = dynamically_created_workspaces.find(index);
+-				if (window_list.is_empty() && dyn != null) {
++				if (window_list.length() == 0 && dyn != null) {
+ 					dynamically_created_workspaces.remove(index);
+ 					dyn = dynamically_created_workspaces.find(index+1);
+ 					if (dyn == null) {
 diff -ru budgie-desktop-10.9.2.org/src/panel/manager.vala budgie-desktop-10.9.2/src/panel/manager.vala
 --- budgie-desktop-10.9.2.org/src/panel/manager.vala	2024-06-22 02:44:43.000000000 +0200
 +++ budgie-desktop-10.9.2/src/panel/manager.vala	2024-09-13 13:09:17.353914128 +0200
