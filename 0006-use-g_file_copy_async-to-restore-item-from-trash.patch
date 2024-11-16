@@ -1,0 +1,41 @@
+diff -ru budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_item_row.c budgie-desktop-10.9.2/src/panel/applets/trash/trash_item_row.c
+--- budgie-desktop-10.9.2.org/src/panel/applets/trash/trash_item_row.c	2024-09-13 13:57:07.603728563 +0200
++++ budgie-desktop-10.9.2/src/panel/applets/trash/trash_item_row.c	2024-09-13 13:55:38.224741031 +0200
+@@ -351,18 +351,23 @@
+ }
+ 
+ static void restore_finish(GObject* object, GAsyncResult* result, gpointer user_data) {
+-	(void) user_data;
+-
++	(void)user_data;
++  
++	GFile* file;
+ 	gboolean success;
+ 	g_autoptr(GError) error = NULL;
+ 
+-	success = g_file_move_finish(G_FILE(object), result, &error);
++	file = G_FILE(object);
++
++	success = g_file_copy_finish(file, result, &error);
+ 
+ 	if (!success) {
+-		g_critical("Error restoring file '%s' to '%s': %s", g_file_get_basename(G_FILE(object)), g_file_get_path(G_FILE(object)), error->message);
++		g_critical("Error restoring file '%s' to '%s': %s", g_file_get_basename(file), g_file_get_path(file), error->message);
+ 		trash_notify_try_send(_("Trash Error"),
+-			g_strdup_printf(_("Unable to restore '%s': %s"), g_file_get_basename(G_FILE(object)), error->message),
++			g_strdup_printf(_("Unable to restore '%s': %s"), g_file_get_basename(file), error->message),
+ 			"user-trash-symbolic");
++	} else {
++		g_file_delete (file, NULL, NULL);
+ 	}
+ }
+ 
+@@ -379,7 +384,7 @@
+ 	restore_path = trash_info_get_restore_path(self->trash_info);
+ 	restored_file = g_file_new_for_path(restore_path);
+ 
+-	g_file_move_async(
++	g_file_copy_async(
+ 		self->file,
+ 		restored_file,
+ 		G_FILE_COPY_ALL_METADATA,

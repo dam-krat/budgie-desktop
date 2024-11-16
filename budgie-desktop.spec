@@ -22,6 +22,7 @@ Patch1:         0002-use-length-instead-of-is_empty.patch
 Patch2:         0003-timezone_identifier-not-available.patch
 Patch3:         0004-another-one-foreach.patch
 Patch4:         0005-define-final-types-not-available.patch
+Patch5:         0006-use-g_file_copy_async-to-restore-item-from-trash.patch
 
 BuildRequires:  pkgconfig(accountsservice) >= 0.6.55
 BuildRequires:  pkgconfig(alsa) >= 1.2.6
